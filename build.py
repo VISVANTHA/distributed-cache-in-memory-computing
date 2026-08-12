@@ -585,6 +585,11 @@ def main():
         replica_body = http_json(backend_url + "/cache/user:1001?replica=true")
         res.set("Replication", "Visvantha" in replica_body or "SUCCESS" in replica_body)
 
+        del_body = http_json(backend_url + "/cache/user:1001", method="DELETE")
+        after_del = http_json(backend_url + "/cache/user:1001")
+        delete_ok = "SUCCESS" in del_body and "NOT_FOUND" in after_del
+        res.set("DELETE", delete_ok)
+
         ttl_key = "ttl:demo"
         http_json(
             backend_url + "/cache/" + ttl_key,
@@ -592,12 +597,8 @@ def main():
             data=json.dumps({"value": "temp", "ttl_ms": 400}),
         )
         time.sleep(0.8)
-        try:
-            ttl_get = http_json(backend_url + "/cache/" + ttl_key)
-            ttl_ok = "NOT_FOUND" in ttl_get
-        except Exception as ex:
-            ttl_ok = "404" in str(ex) or "NOT_FOUND" in str(ex)
-        res.set("TTL", ttl_ok)
+        ttl_get = http_json(backend_url + "/cache/" + ttl_key)
+        res.set("TTL", "NOT_FOUND" in ttl_get)
 
         before_stats = json.loads(http_json(backend_url + "/cache/stats"))
         before_evict = before_stats.get("eviction_count", 0)
@@ -608,15 +609,11 @@ def main():
                 data=json.dumps({"value": "v" + str(i)}),
             )
         after_stats = json.loads(http_json(backend_url + "/cache/stats"))
-        res.set("Eviction", after_stats.get("eviction_count", 0) >= before_evict and after_stats.get("entry_count", 0) > 0)
-
-        del_body = http_json(backend_url + "/cache/user:1001", method="DELETE")
-        try:
-            after_del = http_json(backend_url + "/cache/user:1001")
-            delete_ok = "NOT_FOUND" in after_del and "SUCCESS" in del_body
-        except Exception as ex:
-            delete_ok = "404" in str(ex) and "SUCCESS" in del_body
-        res.set("DELETE", delete_ok)
+        res.set(
+            "Eviction",
+            after_stats.get("eviction_count", 0) > before_evict
+            and after_stats.get("entry_count", 0) > 0,
+        )
 
         stats = json.loads(http_json(backend_url + "/cache/stats"))
         stats_ok = all(k in stats for k in ("hit_count", "miss_count", "put_count", "get_count", "delete_count", "entry_count", "node_count"))
