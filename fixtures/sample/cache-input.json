@@ -1,0 +1,5 @@
+{
+  "put": {"key": "user:1001", "value": "Visvantha"},
+  "ttl_ms": 500,
+  "eviction_keys": ["e1", "e2", "e3", "e4", "e5"]
+}

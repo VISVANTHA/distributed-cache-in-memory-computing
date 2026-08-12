@@ -1,0 +1,6 @@
+{
+  "put_status": "SUCCESS",
+  "get_value": "Visvantha",
+  "delete_status": "SUCCESS",
+  "after_delete": "NOT_FOUND"
+}

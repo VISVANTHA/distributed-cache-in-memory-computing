@@ -1,0 +1,36 @@
+JAVA DISTRIBUTED CACHE / IN-MEMORY COMPUTING
+============================================
+
+RUNTIME FLOW
+------------
+USER -> Cache Dashboard -> Frontend Java -> Cache API -> Cache Service
+  -> Cache Manager -> Partition Router -> Node 1 / Node 2 / Node 3
+  -> In-Memory Store -> Replication Layer -> Cache Response -> Frontend -> USER
+
+PUT FLOW
+--------
+Client -> Cache API -> Cache Service -> Cache Manager -> Partition Router
+  -> Primary Cache Node -> In-Memory Store -> Replication -> Success Response
+
+GET FLOW
+--------
+Client -> Cache API -> Cache Service -> Cache Manager -> Partition Router
+  -> Primary/Replica Node -> In-Memory Store -> Cache Result -> Client
+
+DELETE FLOW
+-----------
+Client -> Cache API -> Cache Service -> Cache Manager -> Partition Router
+  -> Primary Node -> Replica Synchronization -> Delete Result
+
+MODULES (no duplication)
+------------------------
+shared/         CacheEntry, CacheRequest, CacheResponse, CacheConfiguration, VersionInfo, BuildContext
+cache/          InMemoryStore, CacheKey, CacheValue, CachePolicy, CacheStatistics
+distribution/   CacheNode, PartitionRouter, ReplicationManager, NodeRegistry
+backend_java/   CacheApi, CacheService, CacheManager, EvictionManager, ExpirationManager
+frontend_java/  CacheClient, CacheDashboard (no storage/routing)
+
+QUALITY
+-------
+All tools under quality/ with centralized reports under quality/reports/.
+JaCoCo XML feeds diff-cover and Static-DU-JaCoCo-composite.

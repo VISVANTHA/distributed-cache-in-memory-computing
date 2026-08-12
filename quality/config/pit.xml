@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<pitest>
+  <!-- Shared PIT settings: mutates existing modules using existing tests -->
+  <targetClasses>
+    <param>shared.*</param>
+    <param>backend.*</param>
+    <param>streaming.*</param>
+    <param>partitioning.*</param>
+    <param>state.*</param>
+    <param>errors.*</param>
+    <param>output.*</param>
+  </targetClasses>
+  <targetTests>
+    <param>shared.*</param>
+    <param>backend.*</param>
+  </targetTests>
+</pitest>

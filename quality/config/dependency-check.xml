@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<dependency-check>
+  <!-- Shared OWASP Dependency-Check settings consumed by quality scripts / Maven plugin -->
+  <format>HTML</format>
+  <format>JSON</format>
+</dependency-check>

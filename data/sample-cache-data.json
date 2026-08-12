@@ -1,0 +1,7 @@
+{
+  "entries": [
+    {"key": "user:1001", "value": "Visvantha"},
+    {"key": "product:2001", "value": "CachePlatform"},
+    {"key": "session:3001", "value": "active"}
+  ]
+}
