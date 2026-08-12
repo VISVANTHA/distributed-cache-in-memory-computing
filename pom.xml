@@ -18,11 +18,11 @@
 
     <properties>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-        <frontend.java.version>8</frontend.java.version>
+        <frontend.java.version>17</frontend.java.version>
         <backend.java.version>11</backend.java.version>
-        <shared.java.version>8</shared.java.version>
-        <project.branch.name>Java_FE8_BE11</project.branch.name>
-        <frontend.compiler.version>1.8</frontend.compiler.version>
+        <shared.java.version>11</shared.java.version>
+        <project.branch.name>Java_FE17_BE11</project.branch.name>
+        <frontend.compiler.version>17</frontend.compiler.version>
         <backend.compiler.version>11</backend.compiler.version>
         <junit.version>4.13.2</junit.version>
         <json.version>20240303</json.version>
