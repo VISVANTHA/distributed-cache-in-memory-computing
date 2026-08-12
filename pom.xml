@@ -18,12 +18,12 @@
 
     <properties>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-        <frontend.java.version>8</frontend.java.version>
-        <backend.java.version>11</backend.java.version>
-        <shared.java.version>8</shared.java.version>
-        <project.branch.name>Java_FE8_BE11</project.branch.name>
-        <frontend.compiler.version>1.8</frontend.compiler.version>
-        <backend.compiler.version>11</backend.compiler.version>
+        <frontend.java.version>21</frontend.java.version>
+        <backend.java.version>25</backend.java.version>
+        <shared.java.version>21</shared.java.version>
+        <project.branch.name>Java_FE21_BE25</project.branch.name>
+        <frontend.compiler.version>21</frontend.compiler.version>
+        <backend.compiler.version>25</backend.compiler.version>
         <junit.version>4.13.2</junit.version>
         <json.version>20240303</json.version>
         <jacoco.version>0.8.12</jacoco.version>
